@@ -124,22 +124,22 @@ module Legion
 
           def to_h
             {
-              id:            @id,
-              content:       @content,
-              parent_id:     @parent_id,
-              sub_goal_ids:  @sub_goal_ids.dup,
-              status:        @status,
-              priority:      @priority,
+              id:             @id,
+              content:        @content,
+              parent_id:      @parent_id,
+              sub_goal_ids:   @sub_goal_ids.dup,
+              status:         @status,
+              priority:       @priority,
               priority_label: priority_label,
-              progress:      @progress,
+              progress:       @progress,
               progress_label: progress_label,
-              domain:        @domain,
-              deadline:      @deadline,
-              overdue:       overdue?,
-              root:          root?,
-              leaf:          leaf?,
-              created_at:    @created_at,
-              updated_at:    @updated_at
+              domain:         @domain,
+              deadline:       @deadline,
+              overdue:        overdue?,
+              root:           root?,
+              leaf:           leaf?,
+              created_at:     @created_at,
+              updated_at:     @updated_at
             }
           end
         end

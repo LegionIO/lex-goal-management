@@ -11,9 +11,11 @@ module Legion
   end
 
   module Extensions
-    module Helpers
-      module Lex; end
-    end unless const_defined?(:Helpers)
+    unless const_defined?(:Helpers)
+      module Helpers
+        module Lex; end
+      end
+    end
   end
 end
 

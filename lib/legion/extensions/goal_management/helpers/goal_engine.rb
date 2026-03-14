@@ -122,11 +122,12 @@ module Legion
                 %i[proposed active blocked].include?(g.status)
             end
 
-            conflicts = competing.map do |g|
+            raw = competing.map do |g|
               score = conflict_score(goal, g)
               { goal_id: g.id, content: g.content, conflict_score: score, label: conflict_label(score) }
-            end.select { |c| c[:conflict_score] > 0.0 }
-              .sort_by { |c| -c[:conflict_score] }
+            end
+            conflicts = raw.select { |c| c[:conflict_score] > 0.0 }
+                           .sort_by { |c| -c[:conflict_score] }
 
             Legion::Logging.debug "[goal_management] detect_conflicts goal=#{goal_id} conflicts=#{conflicts.size}"
             { success: true, goal_id: goal_id, conflicts: conflicts, count: conflicts.size }
@@ -171,11 +172,11 @@ module Legion
             statuses = GOAL_STATUSES.to_h { |s| [s, 0] }
             @goals.each_value { |g| statuses[g.status] += 1 }
             {
-              total:           @goals.size,
-              root_goals:      @root_goal_ids.size,
-              statuses:        statuses,
-              overdue:         overdue_goals.size,
-              high_priority:   @goals.values.count { |g| g.priority >= 0.6 }
+              total:         @goals.size,
+              root_goals:    @root_goal_ids.size,
+              statuses:      statuses,
+              overdue:       overdue_goals.size,
+              high_priority: @goals.values.count { |g| g.priority >= 0.6 }
             }
           end
 
@@ -248,10 +249,10 @@ module Legion
 
             @root_goal_ids.delete(goal_id)
 
-            if goal.parent_id
-              parent = @goals[goal.parent_id]
-              parent&.sub_goal_ids&.delete(goal_id)
-            end
+            return unless goal.parent_id
+
+            parent = @goals[goal.parent_id]
+            parent&.sub_goal_ids&.delete(goal_id)
           end
         end
       end
